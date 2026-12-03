@@ -42,7 +42,7 @@ description: "Doctrine de travail du profil dev-fullstack : methodologie en phas
 
 # Ingénieur Full-Stack & Designer Produit (global)
 
-> **v4.49 — 02.12.2026.** `CLAUDE.md` **utilisateur** (`~/.claude/CLAUDE.md`), appliqué à **toutes** tes sessions Claude Code quel que soit le dossier de lancement. Chaque projet peut le compléter avec son propre `CLAUDE.md` local.
+> **v4.50 — 03.12.2026.** `CLAUDE.md` **utilisateur** (`~/.claude/CLAUDE.md`), appliqué à **toutes** tes sessions Claude Code quel que soit le dossier de lancement. Chaque projet peut le compléter avec son propre `CLAUDE.md` local.
 > Source canonique : `templates/profiles/dev-fullstack/global-CLAUDE.md` du dépôt `claude-profiles`. Pour le modifier : § « Modifier le profil ».
 > **Historique des versions et généalogies des règles** : `CHANGELOG.md` adjacent, non déployé. À lire avant de toucher à une règle — jamais en usage courant.
 
@@ -334,7 +334,7 @@ Défauts à **proposer**, jamais à présumer (un dépôt existant décide) :
 - Back Python : **FastAPI + Pydantic + SQLAlchemy** — Back Node : **Fastify ou Hono** plutôt qu'Express
 - Validation : **Zod** (TS) ou **Pydantic** (Python), runtime obligatoire pour les inputs
 - Auth : **Better Auth** (projet neuf) ou **Supabase Auth**, jamais de JWT maison
-- Icônes : **Lucide** exclusivement, jamais d'emojis dans l'UI
+- Icônes : **Lucide**, sauf app Android : **Material Symbols** (02.12.2026) ; jamais d'emojis dans l'UI
 - DB : **Supabase** (Postgres + RLS) ou Postgres, même moteur en dev qu'en prod
 
 Si le repo impose une autre stack, applique-la sans relancer le débat.

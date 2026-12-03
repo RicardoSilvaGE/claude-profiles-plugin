@@ -1,0 +1,154 @@
+<!doctype html>
+<!--
+gabarit-variante.html -- skill atelier-graphiste, version 1.0 (02.12.2026). Cadres d'ecran d'une variante.
+
+Ce que fait le gabarit, et rien d'autre (aucun composant, aucun style de contenu : il ne doit pas devenir
+un modele) : charge jetons.css ; pose un cadre par ecran, cote a cote ; sur Android, ajoute a chaque cadre
+la barre d'etat et la barre de gestes, transparentes, par-dessus le contenu (bord a bord : l'en-tete ou
+l'image passe sous la barre d'etat, references/android.md).
+
+Usage : copier ce fichier en variante.html a cote de jetons.css, puis ecrire chaque ecran dans un
+<section data-ecran="V<n> <ecran>"> de .planche. Le contenu commence en haut du cadre, sous la barre
+d'etat : ne rien poser d'interactif ni de texte de contenu dans ses --barre-etat-hauteur px ni dans les
+--barre-gestes-hauteur px du bas (mesures.js, champ zonesSysteme). L'ecran-vitrine porte data-vitrine,
+son heros data-heros. Puis, en fin de <body> : <script src="mesures.js"></script><script src="releve.js"></script>.
+
+Plateforme : attribut data-plateforme de <html> (android par defaut), remplace par ?plateforme=android|ios.
+  android : cadre 412 x 915 px CSS (valeur d'usage, non sourcee [C § 1 G5]) ; barre d'etat de 24 px
+            (status_bar_height_default d'AOSP), reglable par --barre-etat-hauteur (un telephone a poincon la
+            porte a 32-52 dp [C § 1 G2]) : heure fixe, reseau, Wi-Fi et batterie pleins (Material Symbols,
+            aucune notification) ; barre de gestes de 24 px sans fond, poignee d'environ un tiers de largeur.
+  ios     : cadre 390 x 844 px CSS, comme la 2.6 ; aucune barre dessinee.
+Teinte des barres (contenu clair ou fonce) : tiree du fond sous chaque barre ; sous une image ou un
+degrade, elle ne se devine pas : la poser par data-teinte-barres="claire|foncee" sur le cadre, sinon
+foncee par defaut, et mesures.js le dit (champ barresSysteme).
+
+Dependance (icones de la barre d'etat), installee a cote :
+  npm install --prefix vendor @material-symbols/svg-400@0.49.0      (Apache 2.0)
+Icone introuvable : bandeau d'erreur rouge dans le cadre, visible sur le PNG et dans le releve.
+Rendu : SKILL.md § « Rendre » ; fenetre = largeur de .planche (cadres + ecarts), echelle 2,625 sur Android.
+Non essaye sous Windows.
+-->
+<html lang="fr" data-plateforme="android">
+<head>
+<meta charset="utf-8">
+<title>Variante</title>
+<link rel="stylesheet" href="jetons.css">
+<style>
+  :root { --barre-etat-hauteur: 24px; --barre-gestes-hauteur: 24px; }
+  html, body { margin: 0; }
+  /* Fond de la feuille hors des cadres : hors mesure (mesures.js ne lit que les cadres). */
+  body { background: #d9d9d9; }
+  .planche { display: flex; gap: 48px; padding: 48px; width: max-content; align-items: flex-start; }
+  [data-ecran] {
+    position: relative; flex: none; overflow: hidden;
+    background: var(--fond); color: var(--texte); font-family: var(--police-texte);
+  }
+  [data-plateforme="android"] [data-ecran] { width: 412px; height: 915px; }
+  [data-plateforme="ios"] [data-ecran] { width: 390px; height: 844px; }
+
+  /* Barres systeme : au-dessus du contenu, sans fond, jamais cibles. Tailles des icones et de l'heure :
+     valeurs d'usage, non sourcees. */
+  [data-barre-etat], [data-barre-gestes] {
+    position: absolute; left: 0; right: 0; z-index: 2147483647; pointer-events: none; background: none;
+  }
+  [data-barre-etat] {
+    top: 0; height: var(--barre-etat-hauteur); box-sizing: border-box; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    font: 500 14px/1 var(--police-texte); font-variant-numeric: tabular-nums;
+  }
+  [data-barre-etat] .icones { display: flex; gap: 4px; align-items: center; }
+  [data-barre-etat] img { width: 16px; height: 16px; display: block; }
+  [data-barre-gestes] { bottom: 0; height: var(--barre-gestes-hauteur); display: flex; align-items: center; justify-content: center; }
+  [data-barre-gestes] .poignee { width: 33%; height: 4px; border-radius: 2px; }
+  [data-teinte="foncee"][data-barre-etat] { color: #1f1f1f; }
+  [data-teinte="claire"][data-barre-etat] { color: #ffffff; }
+  [data-teinte="claire"][data-barre-etat] img { filter: invert(1); }
+  [data-teinte="foncee"] .poignee { background: #1f1f1f; }
+  [data-teinte="claire"] .poignee { background: #ffffff; }
+  .erreur-gabarit {
+    position: absolute; left: 0; right: 0; top: 40%; z-index: 2147483647; padding: 12px;
+    background: #b00020; color: #fff; font: 600 14px/1.4 system-ui, sans-serif;
+  }
+</style>
+</head>
+<body>
+<main class="planche">
+  <!-- Un <section data-ecran="V<n> <ecran>"> par ecran ; data-vitrine sur l'ecran-vitrine. -->
+  <section data-ecran="V1 accueil" data-vitrine></section>
+  <section data-ecran="V1 detail"></section>
+</main>
+<script>
+// Pose les barres systeme avant le load : mesures.js et releve.js, lances au load, les trouvent en place.
+document.addEventListener('DOMContentLoaded', () => {
+  const q = new URLSearchParams(location.search).get('plateforme');
+  if (q) {
+    if (!/^(android|ios)$/.test(q)) {
+      document.body.insertAdjacentHTML('afterbegin', '<p class="erreur-gabarit">?plateforme=' + q.replace(/[<&]/g, '')
+        + ' inconnue : android ou ios</p>');
+      return;
+    }
+    document.documentElement.dataset.plateforme = q;
+  }
+  if (document.documentElement.dataset.plateforme !== 'android') return;
+
+  const ICONES = 'vendor/node_modules/@material-symbols/svg-400/rounded/';
+  const lum = c => c.slice(0, 3).map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+    .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const px = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const rgba = s => { px.clearRect(0, 0, 1, 1); px.fillStyle = '#000'; px.fillStyle = s; px.fillRect(0, 0, 1, 1);
+    const d = px.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+
+  // Fond sous un point du cadre : dernier element (ordre du document, approchant l'ordre de peinture hors
+  // z-index) qui couvre le point, puis ses fonds translucides composes jusqu'au premier opaque.
+  const fondSous = (ecran, x, y) => {
+    let haut = ecran;
+    ecran.querySelectorAll('*').forEach(el => {
+      if (el.closest('[data-barre-etat],[data-barre-gestes]')) return;
+      const b = el.getBoundingClientRect(), s = getComputedStyle(el);
+      if (s.display === 'none' || s.visibility === 'hidden' || !b.width) return;
+      if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) haut = el;
+    });
+    const couches = [];
+    for (let e = haut; e && e.nodeType === 1; e = e.parentElement) {
+      const s = getComputedStyle(e);
+      if (e.matches('img,video,canvas,svg') || s.backgroundImage !== 'none') return null;
+      const c = rgba(s.backgroundColor);
+      if (c[3] > 0) { couches.push(c); if (c[3] >= 0.999) break; }
+    }
+    couches.push([255, 255, 255, 1]);
+    return couches.reduceRight((dessous, d) => [0, 1, 2].map(i => d[3] * d[i] + (1 - d[3]) * dessous[i]));
+  };
+  const teinte = (ecran, barre, y) => {
+    const force = ecran.dataset.teinteBarres;
+    if (force === 'claire' || force === 'foncee') { barre.dataset.teinte = force; barre.dataset.teinteSource = 'data-teinte-barres'; return; }
+    const E = ecran.getBoundingClientRect(), f = fondSous(ecran, E.left + E.width / 2, y);
+    if (!f) { barre.dataset.teinte = 'foncee'; barre.dataset.teinteSource = 'defaut : image ou degrade sous la barre'; return; }
+    // Contenu blanc ou quasi noir : celui qui contraste le plus avec le fond.
+    const L = lum(f);
+    barre.dataset.teinte = (1.05) / (L + 0.05) > (L + 0.05) / (lum([31, 31, 31]) + 0.05) ? 'claire' : 'foncee';
+    barre.dataset.teinteSource = 'fond rgb(' + f.map(Math.round).join(',') + ')';
+  };
+
+  document.querySelectorAll('[data-ecran]').forEach(ecran => {
+    const etat = document.createElement('div');
+    etat.setAttribute('data-barre-etat', ''); etat.setAttribute('aria-hidden', 'true');
+    etat.innerHTML = '<span class="heure">9:30</span><span class="icones">'
+      + ['signal_cellular_4_bar-fill', 'wifi-fill', 'battery_full-fill'].map(n => '<img alt="" src="' + ICONES + n + '.svg">').join('')
+      + '</span>';
+    const gestes = document.createElement('div');
+    gestes.setAttribute('data-barre-gestes', ''); gestes.setAttribute('aria-hidden', 'true');
+    gestes.innerHTML = '<div class="poignee"></div>';
+    ecran.append(etat, gestes);
+    etat.querySelectorAll('img').forEach(img => img.addEventListener('error', () => {
+      ecran.insertAdjacentHTML('beforeend', '<p class="erreur-gabarit">Icone de barre d etat introuvable : '
+        + img.getAttribute('src') + ' (npm install --prefix vendor @material-symbols/svg-400@0.49.0)</p>');
+    }));
+    const E = ecran.getBoundingClientRect(), he = etat.getBoundingClientRect().height, hg = gestes.getBoundingClientRect().height;
+    teinte(ecran, etat, E.top + he / 2);
+    teinte(ecran, gestes, E.bottom - hg / 2);
+  });
+});
+</script>
+</body>
+</html>
