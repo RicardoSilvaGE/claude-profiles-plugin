@@ -1,4 +1,4 @@
-"""pixels.py -- skill atelier-graphiste, version 1.0 (16.11.2026). Mesures sur les pixels du rendu.
+"""pixels.py -- skill atelier-graphiste, version 1.1 (02.12.2026 : sous-commande loupe). Mesures sur les pixels du rendu.
 
 Ce que mesures.js ne peut pas voir, parce qu'il lit des boites et des couleurs declarees, pas des pixels :
 le contraste d'un texte pose sur une image, un degrade, une texture ou une forme SVG ; le contact reel
@@ -17,8 +17,12 @@ Sous-commandes (python3 pixels.py <sous-commande> -h pour le detail) :
             et pixels de ce trace dans la boite de chaque autre texte (textes aria-hidden exclus,
             comme dans mesures.js ; le masque ne doit viser que l'element signale)
   decouper  <planche.png> <mesures.json> <dossier>      -> un PNG par cadre data-ecran, pour le regarder (Read)
+  loupe     <png> <x> <y> <largeur> <hauteur> <sortie.png> [--facteur 2] [--gris]
+            -> agrandit une zone donnee en px de l'image (pas en px CSS : la loupe sert aussi aux tirages
+            du modele d'image), en Lanczos ; erreur si la zone sort de l'image
 
-Commun : --echelle = px du PNG par px CSS (le --force-device-scale-factor du rendu, 2 par defaut).
+Commun (contraste, contact, decouper) : --echelle = px du PNG par px CSS (le --force-device-scale-factor du
+rendu, 2 par defaut).
 
 Ce qu'il ne fait pas : il ne rend rien (Chrome rend) ; il ne juge pas la lisibilite d'une police ni la
 taille ; un texte sous 1 px CSS de haut ou entierement hors cadre est ignore ; le contraste prend la
@@ -167,6 +171,25 @@ def cmd_decouper(a):
         print('%s/%s.png' % (a.dossier, nom))
 
 
+def cmd_loupe(a):
+    """Agrandir un detail pour le regarder a 200 % (bord d'ombre, detourage, filet). Une zone qui deborde
+    de l'image est une erreur : la rogner en silence ferait regarder autre chose que ce qui etait vise."""
+    if a.largeur <= 0 or a.hauteur <= 0:
+        sys.exit('loupe : largeur et hauteur doivent etre positives (%d x %d)' % (a.largeur, a.hauteur))
+    if a.facteur <= 0:
+        sys.exit('loupe : --facteur doit etre positif (%s)' % a.facteur)
+    im = Image.open(a.png)
+    W, H = im.size
+    if a.x < 0 or a.y < 0 or a.x + a.largeur > W or a.y + a.hauteur > H:
+        sys.exit('loupe : la zone %d,%d %dx%d sort de l image (%dx%d px)' % (a.x, a.y, a.largeur, a.hauteur, W, H))
+    z = im.crop((a.x, a.y, a.x + a.largeur, a.y + a.hauteur))
+    z = z.convert('LA' if z.mode in ('LA', 'RGBA', 'PA') or 'transparency' in z.info else 'L') if a.gris else z
+    z = z.resize((max(1, round(a.largeur * a.facteur)), max(1, round(a.hauteur * a.facteur))), Image.Resampling.LANCZOS)
+    z.save(a.sortie)
+    print('%s : %dx%d px (zone %d,%d %dx%d de %s, facteur %s%s)'
+          % (a.sortie, z.width, z.height, a.x, a.y, a.largeur, a.hauteur, a.png, a.facteur, ', gris' if a.gris else ''))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     s = p.add_subparsers(dest='cmd', required=True)
@@ -176,12 +199,18 @@ def main():
     t.add_argument('--marge', type=float, default=2, help='px CSS autour de chaque boite de texte (2)')
     t.add_argument('--avec-decoratifs', action='store_true', help='compter aussi les textes aria-hidden (exclus par defaut, comme dans mesures.js)')
     d = s.add_parser('decouper'); d.add_argument('planche'); d.add_argument('mesures'); d.add_argument('dossier')
+    o = s.add_parser('loupe'); o.add_argument('png')
+    for n in ('x', 'y', 'largeur', 'hauteur'):
+        o.add_argument(n, type=int, help='px de l image')
+    o.add_argument('sortie'); o.add_argument('--facteur', type=float, default=2, help='agrandissement (2)')
+    o.add_argument('--gris', action='store_true', help='en niveaux de gris (lire une valeur sans la teinte)')
     for x in (c, t, d):
         x.add_argument('--echelle', type=float, default=2)
     for x in (c, t):
         x.add_argument('--seuil-encre', type=float, default=0.06, help='ecart RGB cumule qui compte comme trace (0.06)')
     a = p.parse_args()
-    {'extraire': cmd_extraire, 'contraste': cmd_contraste, 'contact': cmd_contact, 'decouper': cmd_decouper}[a.cmd](a)
+    {'extraire': cmd_extraire, 'contraste': cmd_contraste, 'contact': cmd_contact, 'decouper': cmd_decouper,
+     'loupe': cmd_loupe}[a.cmd](a)
 
 
 if __name__ == '__main__':

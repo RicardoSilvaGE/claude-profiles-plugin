@@ -5,7 +5,7 @@ description: "Préchargé par `graphiste` : mesure des planches et recherche dat
 
 # Atelier du graphiste
 
-> Version 1.2 — 16.11.2026 (avec `graphiste` 2.3 : outils de rendu et de mesure sur pixels dans `outils/`, techniques et limites des trois registres de rendu éprouvés le 16.11.2026, commandes de rendu sorties de la fiche). Versions antérieures : `CHANGELOG.md` du profil, § « Historiques des versions des fiches et skills ».
+> Version 1.3 — 03.12.2026 (avec `graphiste` 2.7 : outils de production gardés de l'essai 3.0 — modèle d'image Gemini, Blender, gabarit Android, finition chiffrée dans `mesures.js` — et trois références : `finition.md`, `android.md`, `outils-image-3d.md`). Versions antérieures : `CHANGELOG.md` du profil, § « Historiques des versions des fiches et skills ».
 
 ## Le dossier
 
@@ -17,7 +17,13 @@ Son chemin est donné au chargement du skill (« Base directory »). À défaut 
 | `outils/releve.js` | relever chaque texte des cadres (texte entier, boîte, couleur) et masquer du texte pour une capture |
 | `outils/pixels.py` | contraste sur le pire pixel, contact réel d'un très grand texte, découpe des cadres (§ « Mesurer sur les pixels ») |
 | `outils/aquarelle.py` | registre illustration peinte : lavis, granulation, réserves, plume (§ « Registres de rendu ») |
-| `outils/studio3d.html` | registre profondeur et lumière : scène three.js rendue en image fixe |
+| `outils/studio3d.html` | registre profondeur et lumière : scène three.js rendue en image fixe (repli sans Blender) |
+| `outils/image.py` | modèle d'image Gemini : héros, illustration, matière (§ « Produire ») |
+| `outils/studio-blender.py`, `outils/blender_scene.py` | 3D à lumière physique, Cycles sur processeur (§ « Produire ») |
+| `outils/gabarit-variante.html` | cadres d'écran côte à côte, barres système Android aux cotes d'AOSP, couleurs lues dans un `jetons.css` |
+| `references/finition.md` | finition chiffrée d'un écran : ce que `mesures.js` contrôle (champ `finition`) et ce qui se juge à l'œil |
+| `references/android.md` | barres système, Material 3 Expressive, Material Symbols |
+| `references/outils-image-3d.md` | modèles d'image et Blender : identifiants, prix relevés, limites, schéma de `scene.json`, sources CC0 |
 | `recherche/1-science-du-beau.md` | ce qui plaît : unité et variété, typique et nouveau, fluidité, beauté et utilisabilité, forme, couleur |
 | `recherche/2-metier-direction-artistique.md` | le métier : thème, point focal, échelle, grille, air, typographie, palette, matière, signes du générique, grille de critique |
 | `recherche/3-methode-de-creation.md` | la méthode : variantes en parallèle, références, quantité, contraintes, critique |
@@ -56,6 +62,9 @@ Les outils se copient à côté de la planche (`mesures.js`, `releve.js`, `studi
 | `ciblesSous24` / `ciblesSous44` | cibles sous 24 px, puis de 24 à 44 px (liens dans une phrase exclus) | vide / dit |
 | `polices` | par famille : tailles, graisses, `nonRendues` (graisses tombées sur un repli) | `nonRendues` vide |
 | `sousLePli` | éléments sous le bas du cadre, et ceux qu'il coupe : information, pas défaut | dit |
+| `finition` | écarts à `references/finition.md`, par code F-xx (depuis la 1.3) | vide, ou écart dit |
+| `heros`, `zonesSysteme`, `barresSysteme` | hauteur du héros rapportée au corps (`[data-heros]` sur l'écran `[data-vitrine]`) ; contenu sous les barres système ; barres Android du gabarit | 2,5 ou plus ; vide ; conforme |
+| `horsJetons` | couleur, police, rayon ou ombre pris hors des variables d'un `jetons.css` | vide si la variante en pose un, sinon sans objet |
 
 **Ce qu'il ne voit pas**, à déclarer « non mesuré » s'il compte : un contrôle dessiné en `<div>` sans `role`, `tabindex` ni `cursor: pointer` (dessiner les contrôles en `<button>` ou `<a>`) ; le texte dans une image ; les états (survol, focus) ; l'espacement entre cibles ; **le tracé réel d'un texte** : `chevauche` compare des boîtes, et la boîte d'une police contient son interligne, ses jambages et son approche. Sous 40 px l'écart compte peu ; pour un chiffre d'affiche, il fait des faux chevauchements (§ suivant).
 
@@ -102,6 +111,17 @@ Chaque registre : les techniques qui ont porté le rendu le 16.11.2026, l'outil,
 - *Mesure* : `chevauche` y est presque sûr ; le juger par `pixels.py contact`.
 
 **Atmosphère, dans tous les registres** : une lumière qui vient de quelque part (halo, réserve, source dans l'image) ; un air entre l'œil et le fond (brume, perspective atmosphérique, pénombre) ; une ombre portée qui suit cette lumière ; une couleur de ciel ou de pièce qui dit le moment. Elle se règle sur le héros et le fond ; le texte reste sur un fond mesuré.
+
+## Produire
+
+Détail, coûts, licences et limites : `references/outils-image-3d.md`. Chaque outil a sa commande `verifier`, lancée avant d'en dépendre ; un outil absent ou sans accès renvoie au registre en code (`aquarelle.py`, `studio3d.html`, SVG), et la note le dit.
+
+- **Modèle d'image** : `python3 -I image.py verifier` (accès, sans rien générer) ; `generer --modele <id> --prompt <fichier> --tirages <n> --taille <1K|2K> --donnees <fichier de données> [--autoriser <mot>] [--ref style:<png>] --sortie <dossier>` (une valeur des données dans le prompt le fait refuser, code 3 ; un mot de vocabulaire en minuscules, couleur ou statut, passe ; `--autoriser` pour un mot que la règle bloque à tort, écrit au journal) ; `tirages <dossier>` (planche contact et découpes agrandies) ; `detourer <png> --fond <hex>`. Aucune clé dans le script ni dans une commande : en session cloud, l'en-tête est ajouté par le proxy de l'environnement. Code 2 : pas d'accès ; le registre prend son outil en code.
+- **Blender** : `python3 studio-blender.py verifier` ; `installer` (une fois par machine, dans un venv hors du dépôt) ; `rendre <scene.json> --sortie <png> [--echantillons 64] [--fils <n>]`. Cycles sur processeur ; EEVEE ne démarre pas sans GPU.
+
+## Polices et icônes
+
+Posées localement à côté de la variante, versions exactes : polices libres de Fontsource (`npm install --prefix vendor @fontsource-variable/<famille>@<version>`, licence propre à chaque police, à lire) ; Material Symbols (`@material-symbols/svg-400@0.49.0`, Apache 2.0) ; Phosphor (`@phosphor-icons/core@2.1.1`, MIT) ; Lucide, défaut de stack du profil. Un seul jeu d'icônes par variante, celui de la fiche. Aucune icône dessinée à la main.
 
 ## Recherche — quoi ouvrir, à quelle étape
 
