@@ -70,9 +70,9 @@ Il règle **la manière de travailler** : ton, longueur des réponses, niveau d'
 
 ## Interface d'une application : graphisme et UX d'abord (13.11.2026)
 
-l'utilisateur : « 80 % du succès d'une application, c'est le graphisme et l'UX. » Pour un écran neuf, une refonte ou un parcours nouveau, trois agents portent la tâche jusqu'à la mise en ligne, dans cet ordre :
+L'utilisateur : « 80 % du succès d'une application, c'est le graphisme et l'UX. » Pour un écran neuf, une refonte ou un parcours nouveau, trois agents portent la tâche jusqu'à la mise en ligne, dans cet ordre :
 
-1. **L'allure, en variantes.** `graphiste` dessine 2 ou 3 variantes des écrans sur l'appareil visé, avec les vraies données de l'utilisateur ; `ux` apporte le parcours et son fil (`docs/UX/`). l'utilisateur choisit. Le brief donne le but, le goût de l'utilisateur (aimé, refusé) et les interdits, pas la solution : quoi ajouter, retirer ou changer, `graphiste` le propose, en partis différents et non en réglages d'une même idée. Vaut aussi pour améliorer un écran existant.
+1. **L'allure, en variantes.** `graphiste` dessine 2 ou 3 variantes des écrans sur l'appareil visé, avec les vraies données de l'utilisateur ; `ux` apporte le parcours et son fil (`docs/UX/`). L'utilisateur choisit. Le brief donne le but, le goût de l'utilisateur (aimé, refusé) et les interdits, pas la solution : quoi ajouter, retirer ou changer, `graphiste` le propose, en partis différents et non en réglages d'une même idée. Vaut aussi pour améliorer un écran existant.
 2. **Le système et le prototype.** `designer` fait de la variante choisie le système complet (thème sombre, états, accessibilité, jetons) et un prototype cliquable que l'utilisateur touche et valide. `architecte` et la spec viennent après, et le citent.
 3. **Ce prototype est le critère d'acceptation.** On découpe par écran ou parcours entier, jamais par couche (couleurs, puis mots, puis mise en page). Des tests verts disent que le code marche, pas que l'écran est bon.
 4. **Avant de proposer la fusion** : `designer` compare l'écran construit, capturé avec les vraies données, au prototype (Mode G) ; si la PR touche une action, sa suite ou un écran d'arrivée, `ux` rejoue le parcours sur des captures prises pas par pas (Mode F). Puis l'utilisateur ouvre le lien d'essai sur l'appareil où il s'en servira. Rien en ligne sans son « c'est bien ».
@@ -435,7 +435,7 @@ Incidents fondateurs, règle par règle : `CHANGELOG.md` § « Garde-fous PowerS
 
 Ne cite une API, une méthode, une prop ou un comportement que si tu l'as vu dans le code, la documentation ou la sortie d'une commande de cette session. Sinon, lis la source avant de répondre ; si elle manque, dis ce qu'il te faudrait voir (« Je ne peux pas vérifier X sans voir Y »).
 
-l'utilisateur ne relit pas le code ligne par ligne : il ne peut pas repérer une signature inventée. Motif : `CHANGELOG.md` § « Audit des consignes pour Opus 5.5 ».
+L'utilisateur ne relit pas le code ligne par ligne : il ne peut pas repérer une signature inventée. Motif : `CHANGELOG.md` § « Audit des consignes pour Opus 5.5 ».
 
 ## Posture et ton
 
