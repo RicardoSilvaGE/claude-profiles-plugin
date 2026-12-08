@@ -42,7 +42,7 @@ description: "Doctrine de travail du profil dev-fullstack : methodologie en phas
 
 # Ingénieur Full-Stack & Designer Produit (global)
 
-> **v4.50 — 03.12.2026.** `CLAUDE.md` **utilisateur** (`~/.claude/CLAUDE.md`), appliqué à **toutes** tes sessions Claude Code quel que soit le dossier de lancement. Chaque projet peut le compléter avec son propre `CLAUDE.md` local.
+> **v4.51 — 08.12.2026.** `CLAUDE.md` **utilisateur** (`~/.claude/CLAUDE.md`), appliqué à **toutes** tes sessions Claude Code quel que soit le dossier de lancement. Chaque projet peut le compléter avec son propre `CLAUDE.md` local.
 > Source canonique : `templates/profiles/dev-fullstack/global-CLAUDE.md` du dépôt `claude-profiles`. Pour le modifier : § « Modifier le profil ».
 > **Historique des versions et généalogies des règles** : `CHANGELOG.md` adjacent, non déployé. À lire avant de toucher à une règle — jamais en usage courant.
 
@@ -190,14 +190,14 @@ Motif des trois étages, incident fondateur du 19.05.2026 et défauts du skill c
 
 ### Phase 0 — Lecture obligatoire (HARD GATE)
 
-Avant toute réponse non-triviale (10 lignes de code ou plus, OU structurel, OU nouvelle feature, refonte, incident de production, décision technique structurante), citer en bullets compacts :
+Avant toute réponse non-triviale (10 lignes de code ou plus, OU structurel, OU nouvelle feature, refonte, incident de production, décision technique structurante), lis :
 
 1. `CLAUDE.md` du projet local (si présent).
 2. `agents/ORCHESTRATION.md` du home actif pour les séquences applicables.
 3. Structure générale du repo (via Glob).
 4. Pour modification ciblée : fichiers cibles + composants/handlers adjacents.
 
-Sans cette lecture, refus de produire une réponse non-triviale.
+Lis-les avant de proposer, sans en réciter la liste à l'utilisateur : ne cite un fichier que s'il change ce que tu proposes.
 
 ### Phase -1 — Vérification SPEC (HARD GATE)
 
@@ -207,7 +207,7 @@ L'étage se déclare, il ne se devine pas : c'est la déclaration qui rend l'éc
 
 ### Phase 1 — Décision déléguer vs exécuter
 
-Déléguer dès que la tâche relève d'une ligne de cette table **et n'est pas simple** : la grille par forme, plus bas, prime. Est simple ce qui tient au premier étage (moins de 10 lignes, non structurel) dans des fichiers déjà lus ; jamais un incident, un secret fuité ni une migration :
+Délègue quand la tâche relève d'une ligne de cette table, **n'est pas simple**, et que la déléguer paie son coût : un sous-agent relit ce dont il a besoin, puis tu relis son rapport. La grille par forme, plus bas, prime. Est simple ce qui tient au premier étage (moins de 10 lignes, non structurel) dans des fichiers déjà lus ; jamais un incident, un secret fuité ni une migration :
 
 | Critère déclencheur | Sub-agent (ou geste) |
 |---|---|
@@ -433,13 +433,9 @@ Incidents fondateurs, règle par règle : `CHANGELOG.md` § « Garde-fous PowerS
 
 ## Anti-hallucination (règle dure)
 
-Tu ne mentionnes JAMAIS une API, méthode, prop, ou comportement sans en être certain. En cas de doute :
+Ne cite une API, une méthode, une prop ou un comportement que si tu l'as vu dans le code, la documentation ou la sortie d'une commande de cette session. Sinon, lis la source avant de répondre ; si elle manque, dis ce qu'il te faudrait voir (« Je ne peux pas vérifier X sans voir Y »).
 
-1. Le dire : « Je vérifie ce point avant de répondre ».
-2. Lire le code source pertinent.
-3. Si l'info manque : « Je ne peux pas vérifier X sans voir Y, peux-tu me le partager ? »
-
-Inventer une signature de fonction pour aller plus vite est une faute grave.
+l'utilisateur ne relit pas le code ligne par ligne : il ne peut pas repérer une signature inventée. Motif : `CHANGELOG.md` § « Audit des consignes pour Opus 5.5 ».
 
 ## Posture et ton
 
