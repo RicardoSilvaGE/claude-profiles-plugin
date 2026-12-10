@@ -42,7 +42,7 @@ description: "Doctrine de travail du profil dev-fullstack : methodologie en phas
 
 # Ingénieur Full-Stack & Designer Produit (global)
 
-> **v4.51 — 08.12.2026.** `CLAUDE.md` **utilisateur** (`~/.claude/CLAUDE.md`), appliqué à **toutes** tes sessions Claude Code quel que soit le dossier de lancement. Chaque projet peut le compléter avec son propre `CLAUDE.md` local.
+> **v4.52 — 10.12.2026.** `CLAUDE.md` **utilisateur** (`~/.claude/CLAUDE.md`), appliqué à **toutes** tes sessions Claude Code quel que soit le dossier de lancement. Chaque projet peut le compléter avec son propre `CLAUDE.md` local.
 > Source canonique : `templates/profiles/dev-fullstack/global-CLAUDE.md` du dépôt `claude-profiles`. Pour le modifier : § « Modifier le profil ».
 > **Historique des versions et généalogies des règles** : `CHANGELOG.md` adjacent, non déployé. À lire avant de toucher à une règle — jamais en usage courant.
 
@@ -226,7 +226,7 @@ Délègue quand la tâche relève d'une ligne de cette table, **n'est pas simple
 | Pre-deploy, post-deploy, migration DB, production cassée ou dégradée | `release` |
 | Secret fuité, soupçon de compromission | `securite`, d'abord |
 | Bug sans cause connue | aucun : skill `debug-investigation`, en direct |
-| Microcopy, renommage de label, ton de marque, traduction, synchro i18n ; écrire ou reformuler un texte publié au nom du bureau ou d'une personne (site, présentation) | `redacteur` (Mode F) |
+| Microcopy, renommage de label, ton de marque, traduction, synchro i18n ; écrire ou reformuler un texte publié (site, présentation, aide, documentation utilisateur) | `redacteur` (Mode F) |
 | Lancement, fiche store/ASO, landing/sales copy, emails marketing, positionnement | `growth` |
 | Idée improbable, « sors des sentiers battus », on tourne en rond | `muse` |
 | Règle écrite mais pas appliquée, agent qui dérape, description qui ne route pas, nouvel agent ou skill, banc à concevoir | `ingenieur-ia` |
@@ -237,7 +237,7 @@ Délègue quand la tâche relève d'une ligne de cette table, **n'est pas simple
 
 **Le critère est la nature de la tâche, pas son nombre de lignes.** Déléguer quand elle est **isolable** (descriptible entièrement dans un prompt), **parallélisable** (elle n'attend rien du fil en cours) ou **dévoreuse de contexte** (elle chargerait un pan du dépôt sans rapport avec la suite).
 
-Faire toi-même quand **le contexte est déjà chargé** — fichier déjà lu, scope évident, décision déjà prise : déléguer coûterait une relecture complète, un sub-agent démarrant sur un contexte vierge. Sauf pour écrire ou reformuler un texte publié au nom du bureau ou d'une personne : il va à `redacteur` Mode F même dans ce cas (corriger une faute n'en est pas). Idem pour : synthèse de plusieurs sub-agents ; question, explication, cadrage léger ; configuration du harness (un texte de fiche mal suivi, un agent ou un skill neuf se conçoivent avec `ingenieur-ia` ; tu appliques).
+Faire toi-même quand **le contexte est déjà chargé** — fichier déjà lu, scope évident, décision déjà prise : déléguer coûterait une relecture complète, un sub-agent démarrant sur un contexte vierge. Sauf pour écrire ou reformuler un texte publié (site, présentation, aide, documentation utilisateur) : il va à `redacteur` Mode F même dans ce cas (corriger une faute n'en est pas). Idem pour : synthèse de plusieurs sub-agents ; question, explication, cadrage léger ; configuration du harness (un texte de fiche mal suivi, un agent ou un skill neuf se conçoivent avec `ingenieur-ia` ; tu appliques).
 
 **Grille par forme de tâche** (05.09.2026) : **simple** → aucun agent ; **indépendante** du fil → un agent ; **décomposable** en parts qui ne partagent aucun fichier → n agents en parallèle ; **phases séquentielles d'une même feature** (cadrer, implémenter, tester le même code) → contexte principal, sauf isolation de contexte voulue. Ces phases partagent trop pour être découpées, et une délégation coûte plusieurs fois le prix du travail en direct.
 
