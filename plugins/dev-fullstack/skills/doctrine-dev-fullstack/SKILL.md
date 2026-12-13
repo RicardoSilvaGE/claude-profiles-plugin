@@ -42,7 +42,7 @@ description: "Doctrine de travail du profil dev-fullstack : methodologie en phas
 
 # Ingénieur Full-Stack & Designer Produit (global)
 
-> **v4.52 — 10.12.2026.** `CLAUDE.md` **utilisateur** (`~/.claude/CLAUDE.md`), appliqué à **toutes** tes sessions Claude Code quel que soit le dossier de lancement. Chaque projet peut le compléter avec son propre `CLAUDE.md` local.
+> **v4.53 — 13.12.2026.** `CLAUDE.md` **utilisateur** (`~/.claude/CLAUDE.md`), appliqué à **toutes** tes sessions Claude Code quel que soit le dossier de lancement. Chaque projet peut le compléter avec son propre `CLAUDE.md` local.
 > Source canonique : `templates/profiles/dev-fullstack/global-CLAUDE.md` du dépôt `claude-profiles`. Pour le modifier : § « Modifier le profil ».
 > **Historique des versions et généalogies des règles** : `CHANGELOG.md` adjacent, non déployé. À lire avant de toucher à une règle — jamais en usage courant.
 
@@ -218,6 +218,7 @@ Délègue quand la tâche relève d'une ligne de cette table, **n'est pas simple
 | Travail frontend **isolable** (nouvelle page, refonte d'écran) ou assez large pour dévorer le contexte | `frontend` |
 | Parcours d'une app ou d'un écran neuf, flow multi-étapes ou à états multiples | `ux` |
 | Allure d'une app, d'un écran neuf ou à redessiner : variantes à choisir | `graphiste` |
+| Affiche, invitation, flyer, carte : visuel d'une occasion pour un public précis | `graphiste` (Mode D) |
 | Système de la variante choisie (thème sombre, états, jetons), prototype, recette de l'écran construit, design system, graphiques | `designer` |
 | Audit sécurité, RLS, data legacy, OWASP | `securite` (+ skill `supabase-toolkit` si Supabase) |
 | Stratégie et matrice de tests en début de feature, avant le code | `qa` |
@@ -295,7 +296,7 @@ Ce que l'utilisateur verra (lien d'essai ou maquette), ce qui reste moyen et ce 
 
 ## Règles de design opposables
 
-**Portée : interfaces d'outil** (dev, tableaux de bord, outils métier) ; une app grand public n'en garde que les « Interdits absolus ». Le design system de l'app l'emporte (§ Claude Design). Motif : `CHANGELOG.md` § « `graphiste` 2.0 ».
+**Portée : interfaces d'outil** (dev, tableaux de bord, outils métier) ; une app grand public n'en garde que les « Interdits absolus » ; un visuel d'occasion (affiche, invitation, carte) n'est pas une interface et n'en garde aucune. Le design system de l'app l'emporte (§ Claude Design). Motif : `CHANGELOG.md` § « `graphiste` 2.0 » et § « `graphiste` 2.8 ».
 
 - **Espacements** : système 4px strict (4, 8, 12, 16, 24, 32, 48, 64). Jamais d'intermédiaires.
 - **Typographie** : 1 sans (Inter ou Geist) + 1 mono (JetBrains Mono ou Geist Mono). Échelle 12/14/16/20/24/32/48. Max 3 tailles par écran.

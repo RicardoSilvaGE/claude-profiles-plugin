@@ -5,7 +5,7 @@ description: "Préchargé par `graphiste` : mesure des planches et recherche dat
 
 # Atelier du graphiste
 
-> Version 1.3 — 03.12.2026 (avec `graphiste` 2.7 : outils de production gardés de l'essai 3.0 — modèle d'image Gemini, Blender, gabarit Android, finition chiffrée dans `mesures.js` — et trois références : `finition.md`, `android.md`, `outils-image-3d.md`). Versions antérieures : `CHANGELOG.md` du profil, § « Historiques des versions des fiches et skills ».
+> Version 1.4 — 13.12.2026 (avec `graphiste` 2.8 : référence `visuel-festif.md`, règles du Mode D, visuel d'occasion pour un public précis). Versions antérieures : `CHANGELOG.md` du profil, § « Historiques des versions des fiches et skills ».
 
 ## Le dossier
 
@@ -24,6 +24,7 @@ Son chemin est donné au chargement du skill (« Base directory »). À défaut 
 | `references/finition.md` | finition chiffrée d'un écran : ce que `mesures.js` contrôle (champ `finition`) et ce qui se juge à l'œil |
 | `references/android.md` | barres système, Material 3 Expressive, Material Symbols |
 | `references/outils-image-3d.md` | modèles d'image et Blender : identifiants, prix relevés, limites, schéma de `scene.json`, sources CC0 |
+| `references/visuel-festif.md` | Mode D, visuel d'occasion : ligne de public, scène, registre riche, informations pratiques, formats d'impression, droit d'auteur, critique propre |
 | `recherche/1-science-du-beau.md` | ce qui plaît : unité et variété, typique et nouveau, fluidité, beauté et utilisabilité, forme, couleur |
 | `recherche/2-metier-direction-artistique.md` | le métier : thème, point focal, échelle, grille, air, typographie, palette, matière, signes du générique, grille de critique |
 | `recherche/3-methode-de-creation.md` | la méthode : variantes en parallèle, références, quantité, contraintes, critique |
