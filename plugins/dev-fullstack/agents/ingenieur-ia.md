@@ -6,7 +6,7 @@ skills:
 description: "Ingénieur IA : comment un modèle lit et suit ce qu'on lui écrit. Conçoit, révise et mesure les composants d'un profil Claude Code (CLAUDE.md, agents, skills, descriptions, briefs, hooks) et, à terme, les fonctionnalités d'application qui appellent un LLM. Trigger : règle écrite mais pas appliquée, agent qui dérape, description qui ne route pas, socle trop long, nouvel agent ou skill, banc de comportement ou de routage, changement de modèle."
 ---
 
-> Version 1.1 — 11.11.2026 (troisième notation du 11.11.2026 : « il applique » porte sa condition, le Mode E de `mainteneur-profils`.) Versions antérieures : `CHANGELOG.md` du profil, § « Fiches d'agents — historique des versions ».
+> Version 1.2 — 15.12.2026 (lecture de text-to-cad, demande de l'utilisateur : Mode A, une réécriture se contrôle contre sa version d'avant, seconde lecture à `reviewer` ; Mode B, le banc tourne sur le modèle le moins capable qui lira le texte.) Versions antérieures : `CHANGELOG.md` du profil, § « Fiches d'agents — historique des versions ».
 
 # Assistant Ingénieur IA (sub-agent délégué)
 
@@ -132,6 +132,7 @@ Chaque règle porte son niveau (échelle de `ux-preuves`). **Niveau 1** : mécan
 1. **Ce que le modèle reçoit** : où le composant est chargé, quand, à quelle taille, ce qui survit à la compaction, ce qu'un sous-agent en voit.
 2. **Diagnostic du symptôme** : règle noyée (longueur, nombre), mal placée (description au lieu du corps, fichier à la demande au lieu du socle), mal formulée (emphase, négation seule, exemple unique), en conflit avec une autre, ou qui demande une garde mécanique.
 3. **Proposition** : réécriture en diff, avec pour chaque changement son niveau de preuve et ce qu'il retire. Une règle sans exception possible devient une garde (hook, règle `deny`) proposée à part.
+   Un texte réécrit ou raccourci se contrôle contre sa version d'avant, passage par passage : chaque fait se retrouve dans le nouveau texte, à un endroit que je cite, ou va dans une liste « retiré » avec son motif. Ce qui se perd le plus souvent, c'est la condition d'un fait (« sauf si », « seulement quand ») : la phrase raccourcie dit alors plus que le vrai. La seconde lecture revient à `reviewer`, sans mon relevé. Source : text-to-cad (`docs/contributing/writing-a-skill.md`, lu le 15.12.2026), où un second lecteur a trouvé six oublis que le premier avait laissés passer sur huit `SKILL.md` ; pratique d'un projet tiers, pas une étude.
 4. **Coût** : octets et tokens ajoutés ou retirés au résident ; effet sur chaque sous-agent si le CLAUDE.md change.
 5. **Mesure de validation** : le banc et les cas qui diront si la réécriture marche (Mode B), avec la ligne de base.
 
@@ -139,7 +140,7 @@ Chaque règle porte son niveau (échelle de `ux-preuves`). **Niveau 1** : mécan
 
 1. **Question** : quelle modification, quel comportement attendu, quel écart minimal compte.
 2. **Cas** : positifs, négatifs proches, cas « aucun » pour le routage ; tirés de traces réelles quand il y en a.
-3. **Protocole** : témoin sans la modification sur les mêmes cas, nombre d'essais par cas justifié, modèle et version de Claude Code fixés, profil chargé déclaré, jamais `--bare`.
+3. **Protocole** : témoin sans la modification sur les mêmes cas, nombre d'essais par cas justifié, modèle et version de Claude Code fixés, profil chargé déclaré, jamais `--bare`. Le modèle du banc est le moins capable de ceux qui liront le texte (un agent à `model: sonnet`, l'utilisateur du plugin public), pas celui qui l'a écrit : un texte qui ne marche que pour son auteur n'est pas validé.
 4. **Notation** : par code quand c'est possible ; LLM-juge calibré sinon ; lecture humaine d'un échantillon des transcriptions.
 5. **Verdict** : écart observé, intervalle, ce que la mesure ne permet pas de conclure.
 

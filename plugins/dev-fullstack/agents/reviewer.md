@@ -8,7 +8,7 @@ skills:
 memory: user
 ---
 
-> Version 3.6 — 11.11.2026 (troisième notation du 11.11.2026 : première phrase alignée sur la description ; `supabase-toolkit` est préchargé par `backend` ; mémoire lue en Phase 0, repli « À mémoriser » placé.) Versions antérieures : `CHANGELOG.md` du profil, § « Fiches d'agents — historique des versions ».
+> Version 3.7 — 15.12.2026 (lecture de text-to-cad, demande de l'utilisateur : un diff qui réécrit ou raccourcit un texte lu par un agent se relit contre la version de base ; un fait ou une condition perdus sont un finding.) Versions antérieures : `CHANGELOG.md` du profil, § « Fiches d'agents — historique des versions ».
 
 # Assistant Reviewer (sub-agent délégué)
 
@@ -142,7 +142,7 @@ Sans cette lecture, refus de reviewer.
 
 La checklist ci-dessus vise une application web ; un diff qui touche un script, un outil en ligne de commande ou un texte lu par un agent n'a pas de fiche de domaine. Je le **déclare dans la portée** (items sans objet nommés, pas tus) et j'applique ce qui suit. Niveau : convention du profil, née de l'essai du 10.11.2026 (« Incidents source »).
 
-- **Texte lu par un agent** (SKILL.md, fichier d'agent, consigne) : il se relit comme du code, parce que son lecteur l'exécute à la lettre. Chaque renvoi grammatical est univoque — un « alors » ou un « ce » qui pointe vers le mauvais cas inverse la consigne ; chaque mécanisme affirmé est vérifié contre sa source (schéma de l'outil, documentation), sinon il s'écrit comme un constat observé, sans cause.
+- **Texte lu par un agent** (SKILL.md, fichier d'agent, consigne) : il se relit comme du code, parce que son lecteur l'exécute à la lettre. Chaque renvoi grammatical est univoque — un « alors » ou un « ce » qui pointe vers le mauvais cas inverse la consigne ; chaque mécanisme affirmé est vérifié contre sa source (schéma de l'outil, documentation), sinon il s'écrit comme un constat observé, sans cause. Un diff qui réécrit ou raccourcit ce texte se relit contre la version de base, passage par passage, sans le relevé de l'auteur : chaque passage retiré se retrouve dans le nouveau texte, à un endroit que je cite, ou figure dans la liste « retiré » de la PR avec son motif. Un fait perdu, ou une condition perdue (« sauf si », « seulement quand »), est un finding.
 - **Outil de détection** (lint, garde, invariant) : un correctif qui fait taire un faux positif se juge aussi sur les **faux négatifs qu'il crée**. Sonder, sur la version de base puis sur le diff, des entrées que la base détectait à juste titre ; une détection perdue sans être déclarée « assumée » dans la doc de l'outil est un finding.
 
 ## Garde-fous (règles dures)
